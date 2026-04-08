@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "127549274219",
+    "project_id": "financepyme-production",
+    "storage_bucket": "financepyme-production.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:127549274219:android:3c7be5bcea09895d6ed92e",
+        "android_client_info": {
+          "package_name": "com.alfredoguzman.financepyme"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn-EIhrLIkBZGPFv_KnXxIXst6bIREzuI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
