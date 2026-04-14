@@ -7,6 +7,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.alfredoguzman.financepyme.domain.repository.TransactionRepository
+import com.alfredoguzman.financepyme.data.repository.TransactionRepositoryImpl
+
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -20,4 +23,12 @@ object AppModule {
     @Singleton
     fun provideFirestore(): FirebaseFirestore = FirebaseFirestore.getInstance()
 
+
+    @Provides
+    @Singleton
+    fun provideTransactionRepository(
+        firestore: FirebaseFirestore
+    ): TransactionRepository {
+        return TransactionRepositoryImpl(firestore)
+    }
 }

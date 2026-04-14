@@ -4,44 +4,26 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.viewModels
+import com.alfredoguzman.financepyme.presentation.AddTransactionScreen
+import com.alfredoguzman.financepyme.presentation.TransactionViewModel
 import com.alfredoguzman.financepyme.ui.theme.FinancePYMETheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint // Hilt funcione
 class MainActivity : ComponentActivity() {
+
+    // Hilt crea el ViewModel p
+    private val viewModel: TransactionViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             FinancePYMETheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                // Llamamos a tu pantalla real en lugar del Greeting
+                AddTransactionScreen(viewModel = viewModel)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    FinancePYMETheme {
-        Greeting("Android")
     }
 }
